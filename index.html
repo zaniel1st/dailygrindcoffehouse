@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Daily Grind | Espresso & Workspace</title>
+    <!-- Linked directly to style1.css per your file setup -->
+    <link rel="stylesheet" href="style.css">
+    <!-- UI Layout Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navigation Header -->
+    <header class="cafe-nav">
+        <div class="cafe-logo"><i class="fas fa-coffee"></i> The Daily<span>Grind</span></div>
+        <nav class="menu-links">
+            <a href="#home">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#menu">Menu</a>
+            <a href="#reserve">Reservations</a>
+        </nav>
+        <button id="mode-toggle" aria-label="Toggle Layout Mode"><i class="fas fa-moon"></i></button>
+    </header>
+
+    <!-- Main Hero Banner Section -->
+    <section id="home" class="cafe-hero">
+        <div class="hero-text-container">
+            <span class="mini-tag">Freshly Brewed Daily</span>
+            <h1>Premium Coffee Crafted for <span class="accent-text">Modern Creators</span></h1>
+            <p>A welcoming space offering premium roasts, fresh pastries, high-speed connectivity, and dedicated charging stations designed for remote workflows.</p>
+            <div class="hero-action-row">
+                <a href="#menu" class="cafe-btn gold">View Menu</a>
+                <a href="#reserve" class="cafe-btn outline">Book Table</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About & Operational Hours Section -->
+    <section id="about" class="story-section">
+        <div class="story-layout-grid">
+            <div class="story-info-box">
+                <h2 class="section-decor">Our Concept</h2>
+                <p>Designed as a functional community hub, this space combines artisanal coffee culture with optimized work environments. We feature distraction-free seating areas, silent meeting pods, and accessible power configurations.</p>
+                <div class="feature-pills">
+                    <span><i class="fas fa-wifi"></i> High-Speed Wi-Fi</span>
+                    <span><i class="fas fa-plug"></i> Power Outlets Everywhere</span>
+                </div>
+            </div>
+            
+            <!-- Standard Opening Hours Card -->
+            <div class="hours-card">
+                <h3><i class="far fa-clock"></i> Operating Hours</h3>
+                <div class="hours-row"><span>Weekdays</span> <span>7:00 AM - 8:00 PM</span></div>
+                <div class="hours-row"><span>Weekends</span> <span>8:00 AM - 9:00 PM</span></div>
+                <div class="status-indicator-box">
+                    <span class="pulse-dot"></span> <span class="status-text">Open Right Now</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Grid Section -->
+    <section id="menu" class="menu-section">
+        <h2 class="section-decor text-center">Featured Selection</h2>
+        <p class="section-subtitle">A preview of items crafted daily in our kitchen.</p>
+        
+        <div class="cafe-menu-grid">
+            
+            <!-- Item 1 -->
+            <div class="menu-item-card">
+                <div class="item-header">
+                    <h4>House Espresso</h4>
+                    <span class="price">$3.50</span>
+                </div>
+                <p>A double shot of our premium signature blend featuring clean tasting profiles and rich crema.</p>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="menu-item-card">
+                <div class="item-header">
+                    <h4>Classic Caffè Latte</h4>
+                    <span class="price">$4.50</span>
+                </div>
+                <p>Rich espresso layered with micro-foamed milk, prepared with handcrafted free-poured layout art.</p>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="menu-item-card">
+                <div class="item-header">
+                    <h4>Signature Cold Brew</h4>
+                    <span class="price">$4.75</span>
+                </div>
+                <p>Slowly steeped for 18 hours to achieve an incredibly smooth, crisp, and low-acid profile.</p>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="menu-item-card">
+                <div class="item-header">
+                    <h4>Artisanal Croissant</h4>
+                    <span class="price">$3.75</span>
+                </div>
+                <p>Flaky, buttery, multi-layered golden brown pastry baked fresh in our oven every morning.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Workspace Reservation Section -->
+    <section id="reserve" class="booking-section">
+        <div class="booking-wrapper">
+            <h2>Reserve a Work Desk</h2>
+            <p>Planning an interactive team session or need a guaranteed desk anchor? Lock down your layout area.</p>
+            
+            <form class="booking-form" onsubmit="event.preventDefault(); alert('Reservation submitted successfully!');">
+                <div class="input-split">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Email Address" required>
+                </div>
+                <div class="input-split">
+                    <input type="date" required>
+                    <select required>
+                        <option value="" disabled selected>Group Size</option>
+                        <option value="1">1 Person (Solo Station)</option>
+                        <option value="2">2 People (Standard Desk)</option>
+                        <option value="4">4+ People (Conference Table)</option>
+                    </select>
+                </div>
+                <button type="submit" class="submit-action-btn">Submit Reservation</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Generic Platform Footer -->
+    <footer class="cafe-footer">
+        <p>&copy; 2026 The Daily Grind Space. All rights reserved.</p>
+        <div class="social-channels">
+            <a href="#" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+        </div>
+    </footer>
+
+    <!-- Dark / Light Interactive Script Toggle -->
+    <script>
+        const toggleBtn = document.getElementById('mode-toggle');
+        const viewIcon = toggleBtn.querySelector('i');
+
+        toggleBtn.addEventListener('click', () => {
+            document.body.classList.toggle('light-variant');
+            if(document.body.classList.contains('light-variant')) {
+                viewIcon.className = 'fas fa-sun';
+            } else {
+                viewIcon.className = 'fas fa-moon';
+            }
+        });
+    </script>
+</body>
+</html>
